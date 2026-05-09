@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Build artifacts
+dist/
+build/
+coverage/
+.next/
+out/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+
+# Misc
+*.tmp
+*.temp

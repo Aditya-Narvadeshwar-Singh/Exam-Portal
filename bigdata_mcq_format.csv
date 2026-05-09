@@ -1,0 +1,11 @@
+SubjectID,QuestionText,OptA,OptB,OptC,OptD,Correct,Difficulty
+1,Define Big Data and explain the significance of 'Veracity'.,Big Data is only structured data,Big Data refers to massive datasets with high complexity,Big Data means small databases,Big Data is only stored in Excel,B,Easy
+1,How does the GFS (Google File System) differ from HDFS?,GFS is open-source and HDFS is proprietary,HDFS is inspired by GFS but designed for Hadoop ecosystem,Both are exactly the same,GFS is used only for relational databases,B,Hard
+1,Explain the role of the Combiner in a MapReduce flow.,It reduces network traffic by performing local aggregation,It stores final output permanently,It replaces reducers completely,It manages HDFS replication,A,Medium
+1,What is a 'SSTable' in the context of NoSQL storage?,A sorted immutable data structure used in databases like Cassandra,A Hadoop scheduling table,A Spark transformation table,A relational database schema,A,Hard
+1,Differentiate between transformations and actions in Apache Spark.,"Transformations execute immediately, actions are lazy","Transformations are lazy, actions trigger execution",Both execute immediately,Actions are only for RDD caching,B,Medium
+1,Explain the 'Speculative Execution' feature in Hadoop.,It runs duplicate tasks to handle slow nodes,It deletes replicated blocks,It prevents partitioning in MapReduce,It compresses data automatically,A,Medium
+1,What is the purpose of Zookeeper in a distributed system?,It provides database indexing,It manages coordination and configuration services,It is used for file compression,It replaces NameNode,B,Medium
+1,How does a Bloom Filter help in database performance?,It sorts database records,It probabilistically checks membership to reduce disk lookups,It increases storage requirements,It replaces SQL queries,B,Hard
+1,Describe the architecture of a Lambda Architecture.,A batch + speed layer approach for big data processing,Only real-time streaming architecture,Only batch processing model,Only SQL-based architecture,A,Hard
+1,What are the advantages of using Parquet over CSV for big data?,Parquet is row-based and uncompressed,"Parquet is columnar, compressed, and efficient for analytics",CSV is always faster than Parquet,Parquet cannot be used in Spark,B,Easy
