@@ -1,0 +1,106 @@
+This guide is designed to help you set up the "behind-the-scenes" settings for your **AI-Powered Examination Portal**. Think of the `.env` file as a secure vault where we store the special passwords that allow the app to talk to the database, send emails, and use AI.
+
+---
+
+## 📄 Section 1: The Configuration File (`.env`)
+
+You need to create a file named `.env` in the main folder of the project. Copy and paste the text below into that file, then fill in the blank spaces following the steps in Sections 2 and 3.
+
+```env
+# --- Database Settings ---
+# Where your data is stored on your computer
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=exam
+
+# --- Server Security ---
+PORT=5000
+JWT_SECRET=your_random_secret_string_here
+
+# --- Email (SMTP) Settings ---
+# Allows the portal to send Admit Cards and Results
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=xxxx-xxxx-xxxx-xxxx  # Paste your 16-character App Password here
+SMTP_FROM="Exam Portal <your-email@gmail.com>"
+
+# --- AI Engine Settings ---
+# Allows the portal to generate questions and check answers
+AI_PROVIDER=openrouter
+OPENROUTER_API_KEY=sk-or-v1-xxxxxxxxxxxxxxx # Paste your AI Key here
+OPENROUTER_MODEL=openai/gpt-3.5-turbo 
+OPENROUTER_SITE_URL=http://localhost:5000
+OPENROUTER_APP_NAME="Exam Portal"
+
+```
+
+---
+
+## 📧 Section 2: How to Send Automated Emails (Gmail Setup)
+
+To keep your account secure, Google will not let the app use your regular Gmail password. Instead, you must create a **one-time "App Password"**.
+
+1. 
+**Turn on 2-Step Verification:** Go to your **Google Account Security** settings and ensure "2-Step Verification" is **ON**.
+
+
+2. 
+**Generate App Password:** Search for "App Passwords" in your account search bar.
+
+
+3. 
+**Name It:** Give it a name like "Exam Portal".
+
+
+4. 
+**Copy the Code:** Google will show you a **16-character code**.
+
+
+5. 
+**Paste it:** Copy this code and paste it into the `SMTP_PASS` line in your `.env` file.
+
+
+
+---
+
+## 🤖 Section 3: How to Connect to the AI (OpenRouter Setup)
+
+OpenRouter is a "bridge" that lets your app talk to many different AI models like ChatGPT.
+
+1. 
+**Sign Up:** Go to [openrouter.ai](https://openrouter.ai) and log in with your Google account.
+
+
+2. 
+**Find Keys:** Look for the **"Keys"** section in the menu.
+
+
+3. 
+**Create Key:** Click **"Create API Key"**, give it a name (like "MyExamApp"), and click **Create**.
+
+
+4. 
+**Save Immediately:** A long code starting with `sk-or-v1-...` will appear.
+
+
+* **⚠️ IMPORTANT:** Copy this right away! It will never be shown again.
+
+
+
+
+5. 
+**Paste it:** Put this code into the `OPENROUTER_API_KEY` line in your `.env` file.
+
+
+
+---
+
+## 💡 Simple Tips for Success
+
+* **No Spaces:** When pasting your passwords or keys, make sure there are no extra spaces at the beginning or end.
+* **Keep it Secret:** Never share your `.env` file with anyone else, as it contains your private account access.
+* 
+**Model Name:** You can use any free model listed on OpenRouter by copying its name into the `OPENROUTER_MODEL` line.
